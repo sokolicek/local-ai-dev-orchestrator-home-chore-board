@@ -1,13 +1,13 @@
-# Pouzitie Balika
+# Usage
 
-Tento balik ma dve casti:
+This repository has two main purposes:
 
-- lokalny Codex orchestration workflow,
-- hotovu ukazkovu aplikaciu `my-first-app`.
+- a local Codex-oriented development workflow,
+- a complete example app called Home Chore Board.
 
-## 1. Ako pracovat s Codex workflow
+## Use The Codex Workflow
 
-Pred kazdou vacsou zmenou zacni citanim:
+Before making larger changes, read:
 
 ```text
 AGENTS.md
@@ -17,24 +17,24 @@ docs/tasks.md
 docs/test-plan.md
 ```
 
-Standardny cyklus:
+The standard development cycle:
 
-1. Spec Writer spresni poziadavku.
-2. Critic najde rizika a zjednodusenia.
-3. Architect upravi architekturu iba po schvaleni.
-4. Planner rozdeli pracu na male ulohy.
-5. Test Designer urci validaciu.
-6. Coder implementuje malu cast.
-7. Reviewer hlada chyby a regresie.
-8. Fixer opravuje zistenia.
-9. Final Verifier spusta validacie.
-10. Human Approval Gate uzatvara vysledok.
+1. Spec Writer clarifies the requirement.
+2. Critic identifies ambiguity, risk, and unnecessary complexity.
+3. Architect updates architecture only when needed and approved.
+4. Planner splits work into small tasks.
+5. Test Designer defines validation.
+6. Coder implements one small slice.
+7. Reviewer checks correctness, regressions, security, and test gaps.
+8. Fixer resolves findings.
+9. Final Verifier runs validation.
+10. Human Approval Gate accepts or requests more work.
 
-Codex ma dodrziavat `AGENTS.md`: plan-first, male iteracie, ziadne realne secrety, ziadne Kubernetes, ziadne destruktivne kroky bez schvalenia.
+Codex should follow `AGENTS.md`: plan first, work in small iterations, avoid secrets, avoid Kubernetes, avoid destructive actions without approval, and validate changes before final acceptance.
 
-## 2. Hlavne prikazy v hotovej aplikacii
+## Main App Commands
 
-V priecinku `my-first-app`:
+In `my-first-app`:
 
 ```powershell
 make up
@@ -50,75 +50,71 @@ make ci-local
 make reset-db
 ```
 
-Vyklad:
+Command purpose:
 
-- `make up` spusti app a PostgreSQL.
-- `make down` zastavi kontajnery.
-- `make logs` zobrazi logy.
-- `make migrate` aplikuje Prisma migracie.
-- `make seed` vlozi demo data bez mazania existujucich dat.
-- `make lint` overi TypeScript.
-- `make test` spusti API testy.
-- `make smoke` overi zive `/health`.
-- `make audit` spusti npm audit.
-- `make ci-local` spusti lokalny CI tok.
-- `make reset-db` resetuje databazu a je destruktivny.
+- `make up` starts app and PostgreSQL.
+- `make down` stops containers.
+- `make logs` follows logs.
+- `make migrate` applies Prisma migrations.
+- `make seed` inserts idempotent demo data.
+- `make lint` validates TypeScript.
+- `make test` runs API tests.
+- `make smoke` verifies the live health endpoint.
+- `make audit` runs npm audit.
+- `make ci-local` runs the local CI workflow.
+- `make reset-db` resets local database state.
 
-## 3. Pouzitie Home Chore Board
+## Use Home Chore Board
 
-Otvor:
+Open:
 
 ```text
 http://localhost:3000
 ```
 
-Funkcie:
+Available workflows:
 
-- vytvaranie zoznamov,
-- premenovanie a mazanie zoznamov,
-- vytvaranie taskov,
-- editovanie taskov,
-- priority,
-- due date,
-- recurrence: none, daily, weekly, monthly,
-- dokoncenie a znovuotvorenie taskov,
-- automaticke vytvorenie dalsieho recurring tasku po dokonceni,
-- `Skip` pre posunutie otvoreneho recurring tasku na dalsi termin,
-- dashboard grafy,
-- Tasker panel s vyhladavanim a filtrami,
-- pripomienky s browser alertom/notifikaciou,
-- denne napady,
-- lokalne news a pocasie poznamky,
-- konfiguracia farby, pisma a jazyka.
+- create, rename, and delete lists,
+- create, edit, complete, reopen, and delete tasks,
+- set task priority and due date,
+- choose recurrence: none, daily, weekly, monthly,
+- complete recurring tasks to create the next occurrence,
+- skip recurring tasks to the next due date,
+- use dashboard charts,
+- use Tasker search and filters,
+- add reminders,
+- rotate daily ideas,
+- maintain short news and weather notes,
+- change theme, font, and language settings.
 
-## 4. Praca s databazou
+## Work With The Database
 
-PostgreSQL bezi ako samostatna Docker Compose sluzba `db`.
+PostgreSQL runs as the Docker Compose service `db`.
 
-Data su v Docker volume, nie v repozitari.
+Data is stored in a named Docker volume, not in the repository.
 
-Migracie su v:
-
-```text
-my-first-app/prisma/migrations
-```
-
-Schema je v:
+Schema:
 
 ```text
 my-first-app/prisma/schema.prisma
 ```
 
-## 5. Vytvorenie noveho projektu zo sablony
+Migrations:
 
-V koreni balika:
+```text
+my-first-app/prisma/migrations
+```
+
+## Create A New Project
+
+From the repository root:
 
 ```powershell
 .\scripts\new-project.ps1 -Template web-app -Name my-web-app
 .\scripts\new-project.ps1 -Template web-postgres-app -Name my-db-app
 ```
 
-Potom:
+Then:
 
 ```powershell
 cd .\my-db-app
@@ -128,26 +124,28 @@ make migrate
 make smoke
 ```
 
-## 6. Pred finalnym odovzdanim zmien
+## Before Publishing Changes
 
-V app projekte spusti:
+Run:
 
 ```powershell
+.\scripts\prepare-publication.ps1
+cd .\my-first-app
 make ci-local
 ```
 
-Ak mas nainstalovane volitelne nastroje:
+Recommended optional checks:
 
 ```powershell
-make audit
+gitleaks detect --source .
+trivy fs .
 pre-commit run --all-files
-act
 ```
 
-## 7. Bezpecnostne pravidla
+## Security Rules
 
-- Nikdy necommituj `.env`.
-- Pouzivaj `.env.example` pre dokumentovane hodnoty.
-- Reset databazy rob iba po schvaleni.
-- Nove dependency dopln az po vysvetleni dovodu.
-- Secrets scan a security scan spust pred serioznym publikovanim balika.
+- Never commit `.env`.
+- Use `.env.example` for safe documented values.
+- Do not commit real tokens, passwords, API keys, private keys, or database dumps.
+- Reset the database only intentionally.
+- Justify new dependencies before adding them.

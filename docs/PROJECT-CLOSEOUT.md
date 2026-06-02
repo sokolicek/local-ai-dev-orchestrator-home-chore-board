@@ -1,89 +1,109 @@
 # Project Closeout
 
-Datum uzatvorenia: 2026-06-02
+Closeout date: 2026-06-02
 
-## Stav
+## Status
 
-Projekt je pripraveny ako lokalny, reprodukovatelny balik pre domaci AI-assisted development a ako hotova ukazkova aplikacia.
+The project is closed as a stable local development template and public GitHub backup.
 
-## Co je hotove
+It can be used as:
 
-- Codex workflow pravidla v `AGENTS.md`.
-- Dokumentacne sablony v `docs/`.
-- Roly agentov ako workflow, nie samostatne AI sluzby.
-- Docker Compose lokalne prostredie.
-- Makefile jednotne prikazy.
-- Helper skripty.
-- Sablony pre novy web projekt a web + PostgreSQL projekt.
-- Hotova ukazkova aplikacia `my-first-app`.
-- PostgreSQL persistence cez Docker volume.
-- Prisma schema a migracie.
-- API testy cez Vitest.
-- Smoke test.
-- npm audit cez Makefile.
-- Release packaging skript.
+- a local AI-assisted development workflow template,
+- a Docker Compose web app starter,
+- a PostgreSQL-backed app starter,
+- a documented Codex workflow reference,
+- a complete example app for future iterations.
 
-## Hotova aplikacia
+## Completed
 
-`my-first-app` obsahuje Home Chore Board:
+- Codex workflow rules in `AGENTS.md`.
+- Role-based agent workflow documentation.
+- Plan-first development documentation.
+- Docker Compose local runtime.
+- Makefile command interface.
+- Helper scripts.
+- Template for a web app.
+- Template for a web + PostgreSQL app.
+- Complete Home Chore Board example app.
+- PostgreSQL persistence.
+- Prisma schema and migrations.
+- API tests with Vitest.
+- Smoke checks.
+- npm audit target.
+- Release package script.
+- GitHub publication workflow.
+- Public GitHub backup.
 
-- zoznamy a tasky,
-- task priority,
-- due dates,
-- recurrence,
-- automaticke vytvaranie dalsieho recurring tasku,
-- skip recurring tasku,
-- pripomienky,
+## Example App Summary
+
+Home Chore Board includes:
+
+- lists and tasks,
+- priority and due dates,
+- recurring tasks,
+- automatic next recurring task creation,
+- skip recurring task,
+- reminders,
 - dashboard,
-- Tasker panel,
-- denne napady,
-- lokalne news a pocasie poznamky,
-- DB-backed konfiguraciu.
+- Tasker search and filters,
+- daily ideas,
+- local news notes,
+- local weather notes,
+- database-backed configuration.
 
-## Finalne validacie
+## Final Validation
 
-Pred uzatvorenim spust:
+Recommended final check:
 
 ```powershell
 cd .\my-first-app
 make ci-local
 ```
 
-Ocakavany vysledok:
+Expected:
 
-- migracie bez pending problemov,
-- TypeScript lint OK,
-- testy OK,
-- audit bez moderate+ zranitelnosti,
-- smoke test OK.
+- migrations apply or report no pending migrations,
+- TypeScript validation passes,
+- tests pass,
+- npm audit reports no moderate+ vulnerabilities,
+- smoke test passes.
 
-## Zname obmedzenia
+## Known Limitations
 
-- Bez autentifikacie.
-- Bez externeho weather/news API.
-- Bez realnej mobilnej notifikacnej sluzby.
-- Bez Kubernetes alebo enterprise orchestration.
-- Browser pripomienky funguju, ked je stranka otvorena.
+- No authentication.
+- No multi-user authorization.
+- No production deployment hardening.
+- No live weather provider.
+- No live news/RSS provider.
+- No calendar sync.
+- No mobile push notification service.
+- Browser reminders depend on the page being open.
 
-## Odporucany dalsi vyvoj
+## Suggested Future Work
 
-- Export/import dat do JSON.
-- Lepsi formular pre edit tasku namiesto `prompt`.
-- Volitelny RSS zdroj pre news.
-- Volitelny weather provider.
-- Jednoducha user settings backup funkcia.
-- UI test cez Playwright, ak bude schvalena nova dev dependency.
+- Add JSON export/import for local data.
+- Replace prompt-based task editing with a proper modal form.
+- Add optional RSS feed support.
+- Add optional weather provider support.
+- Add Playwright UI smoke tests.
+- Add simple backup/restore scripts.
+- Add an optional release ZIP workflow in GitHub Actions.
 
-## Balik
+## Public Backup
 
-Release ZIP vytvor:
-
-```powershell
-.\scripts\package-release.ps1
-```
-
-Vystup:
+Repository:
 
 ```text
-dist/local-ai-dev-orchestrator-home-chore-board-2026-06-02.zip
+https://github.com/sokolicek/local-ai-dev-orchestrator-home-chore-board
+```
+
+Restore:
+
+```powershell
+git clone https://github.com/sokolicek/local-ai-dev-orchestrator-home-chore-board.git
+cd local-ai-dev-orchestrator-home-chore-board\my-first-app
+copy .env.example .env
+make up
+make migrate
+make seed
 ```

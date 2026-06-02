@@ -1,64 +1,87 @@
-# Instalacia Balika
+# Installation
 
-Tento navod popisuje instalaciu celeho lokalneho balika na jednom Windows PC.
+This guide explains how to install and run the Local AI Development Orchestrator package on a Windows PC.
 
-## 1. Potrebne programy
+## Requirements
 
-Povinne:
+Required:
 
 - Docker Desktop
-- Docker Compose, sucast Docker Desktop
-- Make pre Windows
+- Docker Compose
+- Make for Windows
 - PowerShell
 
-Odporucane:
+Recommended:
 
 - Git
+- GitHub CLI
 - pre-commit
-- act na lokalne spustanie GitHub Actions
-- gitleaks na secrets scan
-- Trivy na security scan
+- act for local GitHub Actions runs
+- gitleaks for secrets scanning
+- Trivy for security scanning
 
-## 2. Rucna instalacia programov
+## Install Tools
 
 ### Docker Desktop
 
-1. Nainstaluj Docker Desktop pre Windows.
-2. Zapni WSL2 backend, ak sa Docker pyta.
-3. Over:
+1. Install Docker Desktop for Windows.
+2. Enable the WSL2 backend if Docker asks for it.
+3. Verify:
 
 ```powershell
 docker --version
 docker compose version
 ```
 
-### Make cez Chocolatey
+### Make
+
+With Chocolatey:
 
 ```powershell
 choco install make -y
 ```
 
-Over:
+Verify:
 
 ```powershell
 make --version
 ```
 
-Ak `make` nie je v PATH, pouzi priamo:
+If Make is not in PATH, use:
 
 ```powershell
 C:\ProgramData\chocolatey\bin\make.exe --version
+```
+
+### Git
+
+```powershell
+choco install git -y
+```
+
+Verify:
+
+```powershell
+git --version
+```
+
+### GitHub CLI
+
+```powershell
+choco install gh -y
+gh auth login
+```
+
+Verify:
+
+```powershell
+gh auth status
 ```
 
 ### pre-commit
 
 ```powershell
 pip install pre-commit
-```
-
-Over:
-
-```powershell
 pre-commit --version
 ```
 
@@ -66,11 +89,6 @@ pre-commit --version
 
 ```powershell
 choco install act-cli -y
-```
-
-Over:
-
-```powershell
 act --version
 ```
 
@@ -78,11 +96,6 @@ act --version
 
 ```powershell
 choco install gitleaks -y
-```
-
-Over:
-
-```powershell
 gitleaks version
 ```
 
@@ -90,45 +103,27 @@ gitleaks version
 
 ```powershell
 choco install trivy -y
-```
-
-Over:
-
-```powershell
 trivy --version
 ```
 
-## 3. Rozbalenie balika
-
-Rozbal release ZIP do cieloveho priecinka, napriklad:
+## Clone The Repository
 
 ```powershell
-C:\Users\swift\Documents\Codex\local-ai-dev-orchestrator
+git clone https://github.com/sokolicek/local-ai-dev-orchestrator-home-chore-board.git
+cd local-ai-dev-orchestrator-home-chore-board
 ```
 
-Prejdi do priecinka:
+## Check The Environment
 
-```powershell
-cd C:\Users\swift\Documents\Codex\local-ai-dev-orchestrator
-```
-
-## 4. Kontrola prostredia
-
-V koreni balika spusti:
+From the repository root:
 
 ```powershell
 .\scripts\check-env.cmd
 ```
 
-Povinne musia prejst:
+Required tools should report `OK`.
 
-- Docker
-- Docker Compose
-- Make
-
-Volitelne nastroje mozu byt oznacene ako `SKIP`, ale pre finalne kontroly sa odporucaju.
-
-## 5. Spustenie hotovej aplikacie
+## Run The Example App
 
 ```powershell
 cd .\my-first-app
@@ -138,62 +133,67 @@ make migrate
 make seed
 ```
 
-Otvor:
+Open:
 
 ```text
 http://localhost:3000
 ```
 
-## 6. Overenie instalacie
+## Validate The Installation
 
 ```powershell
 make lint
 make test
 make smoke
+make audit
 make ci-local
 ```
 
-Ak vsetko prejde, instalacia je hotova.
+If `make ci-local` passes, the local installation is ready.
 
-## 7. Vypnutie
+## Stop Services
 
 ```powershell
 make down
 ```
 
-Databazove data ostavaju ulozene v Docker volume. Reset databazy rob iba vedome:
+Database data remains in the Docker volume.
+
+## Reset The Database
+
+This is destructive:
 
 ```powershell
 make reset-db
 ```
 
-## 8. Caste problemy
+Use it only when you intentionally want to remove local database state.
 
-### `make` sa nenasiel
+## Troubleshooting
 
-Pouzi plnu cestu:
+### `make` Is Not Found
+
+Open a new terminal or use the full path:
 
 ```powershell
 C:\ProgramData\chocolatey\bin\make.exe up
 ```
 
-Alebo oprav PATH a otvor novy PowerShell.
+### Docker Is Not Running
 
-### Docker nebezi
+Start Docker Desktop and wait until the engine is ready.
 
-Spusti Docker Desktop a pockaj, kym je engine ready.
+### Port 3000 Is Already Used
 
-### Port 3000 je obsadeny
+Stop the other process or change the port mapping in `my-first-app/compose.yaml`.
 
-Zastav iny proces alebo zmen mapovanie portu v `my-first-app/compose.yaml`.
+### Prisma Client Looks Outdated
 
-### Prisma klient je stary
-
-Spusti:
+Run:
 
 ```powershell
 make migrate
 make lint
 ```
 
-Makefile generuje Prisma klienta automaticky pri validaciach.
+The Makefile regenerates Prisma Client during validation commands.
