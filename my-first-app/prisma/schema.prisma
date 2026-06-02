@@ -1,0 +1,70 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ChorePriority {
+  LOW
+  NORMAL
+  HIGH
+}
+
+enum RecurrenceRule {
+  NONE
+  DAILY
+  WEEKLY
+  MONTHLY
+}
+
+model ChoreList {
+  id        String      @id @default(cuid())
+  name      String
+  tasks     ChoreTask[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+}
+
+model ChoreTask {
+  id          String        @id @default(cuid())
+  listId      String
+  list        ChoreList     @relation(fields: [listId], references: [id], onDelete: Cascade)
+  title       String
+  notes       String?
+  priority    ChorePriority @default(NORMAL)
+  dueDate     DateTime?
+  recurrence  RecurrenceRule @default(NONE)
+  completedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([listId])
+  @@index([dueDate])
+}
+
+model AppConfig {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model Reminder {
+  id        String    @id @default(cuid())
+  title     String
+  remindAt  DateTime
+  firedAt   DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([remindAt])
+}
+
+model DailyIdea {
+  id        String   @id @default(cuid())
+  text      String
+  createdAt DateTime @default(now())
+}

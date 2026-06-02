@@ -1,0 +1,22 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f6f7f9;
+  color: #17202a;
+}
+
+.shell {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+h1 {
+  font-size: 40px;
+  margin: 0 0 16px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.5;
+}

@@ -1,0 +1,39 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local tooling
+.act/
+.cache/
+.pytest_cache/
+
+# Database/local dumps
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+
+# Generated projects can opt in explicitly
+app/

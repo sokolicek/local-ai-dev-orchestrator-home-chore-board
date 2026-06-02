@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home Chore Board</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Board summary">
+        <div>
+          <p class="eyebrow">Local household board</p>
+          <h1>Home Chore Board</h1>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="secondary subtle" id="settingsToggle">Settings</button>
+          <div class="status-pill" id="healthStatus">Checking</div>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-label="Home dashboard">
+        <article class="dashboard-card image-card">
+          <img src="/home-scene.svg" alt="Home dashboard illustration" />
+        </article>
+
+        <article class="dashboard-card">
+          <p class="eyebrow">Today</p>
+          <h2 id="todayTitle">Daily hub</h2>
+          <p class="muted" id="todayIdea">Loading idea...</p>
+          <button type="button" class="secondary subtle" id="newIdeaButton">New idea</button>
+        </article>
+
+        <article class="dashboard-card">
+          <p class="eyebrow">Charts</p>
+          <div class="chart-list" id="chartList"></div>
+        </article>
+
+        <article class="dashboard-card">
+          <p class="eyebrow">Reminder</p>
+          <form class="mini-form" id="reminderForm">
+            <input id="reminderTitle" type="text" placeholder="Water plants" required />
+            <input id="reminderAt" type="datetime-local" required />
+            <button type="submit">Set</button>
+          </form>
+          <button type="button" class="secondary subtle full-width" id="notificationButton">Enable notifications</button>
+          <div class="compact-list" id="reminderList"></div>
+        </article>
+
+        <article class="dashboard-card">
+          <p class="eyebrow">Short news</p>
+          <textarea id="newsText" rows="4" placeholder="Write short local notes or paste headlines."></textarea>
+        </article>
+
+        <article class="dashboard-card">
+          <p class="eyebrow">Weather</p>
+          <div class="weather-grid">
+            <input id="weatherPlace" type="text" placeholder="Bratislava" />
+            <input id="weatherSummary" type="text" placeholder="Sunny, 22 C" />
+          </div>
+          <p class="muted" id="weatherPreview">Weather is configured locally for now.</p>
+        </article>
+
+        <article class="dashboard-card tasker-card">
+          <p class="eyebrow">Tasker</p>
+          <div class="tasker-tools">
+            <input id="taskSearch" type="search" placeholder="Search tasks" />
+            <select id="taskFilter">
+              <option value="open">Open</option>
+              <option value="today">Due today</option>
+              <option value="overdue">Overdue</option>
+              <option value="high">High priority</option>
+              <option value="done">Done</option>
+              <option value="all">All</option>
+            </select>
+          </div>
+          <div class="compact-list" id="taskerList"></div>
+        </article>
+      </section>
+
+      <section class="settings-panel" id="settingsPanel" hidden aria-label="Settings">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Configuration</p>
+            <h2>Customize app</h2>
+          </div>
+        </div>
+        <div class="settings-grid">
+          <label>
+            Color scheme
+            <select id="themeSelect">
+              <option value="teal">Teal</option>
+              <option value="forest">Forest</option>
+              <option value="rose">Rose</option>
+              <option value="mono">Mono</option>
+            </select>
+          </label>
+          <label>
+            Font
+            <select id="fontSelect">
+              <option value="system">System</option>
+              <option value="serif">Serif</option>
+              <option value="mono">Mono</option>
+            </select>
+          </label>
+          <label>
+            Language
+            <select id="languageSelect">
+              <option value="en">English</option>
+              <option value="sk">Slovak</option>
+              <option value="de">German</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="lists-panel" aria-label="Chore lists">
+          <form class="inline-form" id="listForm">
+            <label for="listName">New list</label>
+            <div class="row">
+              <input id="listName" name="name" type="text" placeholder="Kitchen" autocomplete="off" required />
+              <button type="submit">Add</button>
+            </div>
+          </form>
+          <nav class="list-nav" id="listNav" aria-label="Lists"></nav>
+        </aside>
+
+        <section class="tasks-panel" aria-label="Tasks">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Selected list</p>
+              <h2 id="activeListName">No list selected</h2>
+            </div>
+          <div class="heading-actions">
+            <span class="counter" id="taskCounter">0 open</span>
+            <button type="button" class="secondary subtle" id="renameListButton">Rename</button>
+            <button type="button" class="danger subtle" id="deleteListButton">Delete list</button>
+          </div>
+          </div>
+
+          <form class="task-form" id="taskForm">
+            <div class="field">
+              <label for="taskTitle">Task</label>
+              <input id="taskTitle" name="title" type="text" placeholder="Take out trash" autocomplete="off" required />
+            </div>
+            <div class="field">
+              <label for="taskNotes">Notes</label>
+              <input id="taskNotes" name="notes" type="text" placeholder="Optional" autocomplete="off" />
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="taskPriority">Priority</label>
+                <select id="taskPriority" name="priority">
+                  <option value="normal">Normal</option>
+                  <option value="high">High</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="taskDueDate">Due</label>
+                <input id="taskDueDate" name="dueDate" type="date" />
+              </div>
+              <div class="field">
+                <label for="taskRecurrence">Repeat</label>
+                <select id="taskRecurrence" name="recurrence">
+                  <option value="none">Never</option>
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="primary">Add task</button>
+          </form>
+
+          <div class="message" id="message" role="status"></div>
+          <div class="task-list" id="taskList"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
